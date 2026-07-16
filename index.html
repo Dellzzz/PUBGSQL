@@ -76,20 +76,20 @@
   .mira.d{right:4px;top:50%}
 
   /* ===== ABAS ===== */
-  .abas{display:flex;gap:10px;margin:26px 0 20px}
+  .abas{display:flex;gap:6px;margin:26px 0 20px}
   .aba{
     flex:1;
     font-family:'Teko',sans-serif;
-    font-size:1.5rem;letter-spacing:.12em;
+    font-size:clamp(.95rem,3.4vw,1.35rem);
+    letter-spacing:.06em;
     text-transform:uppercase;
-    padding:10px 4px 6px;
+    padding:10px 2px 6px;
     background:var(--painel);
     color:var(--cinza);
     border:1px solid var(--borda);
     cursor:pointer;
-    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+    clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
     transition:all .18s ease;
-    position:relative;
   }
   .aba:hover{color:var(--branco);background:var(--painel-2)}
   .aba.ativa{
@@ -123,7 +123,7 @@
 
   /* ===== FORMULÁRIOS ===== */
   .linha-input{display:flex;gap:8px}
-  input[type=text]{
+  input[type=text],input[type=number]{
     flex:1;min-width:0;
     background:#0f0e0a;
     border:1px solid var(--borda);
@@ -134,8 +134,12 @@
     outline:none;
     transition:border-color .15s;
   }
-  input[type=text]:focus{border-color:var(--amarelo)}
-  input[type=text]::placeholder{color:#5c594b}
+  input:focus{border-color:var(--amarelo)}
+  input::placeholder{color:#5c594b}
+  input[type=number]{appearance:textfield;-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input.mini{flex:none;width:56px;text-align:center;padding:7px 4px}
   .btn{
     font-family:'Teko',sans-serif;
     font-size:1.25rem;letter-spacing:.1em;
@@ -194,6 +198,7 @@
     padding:12px 4px 8px;
     clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
     transition:all .15s;
+    font-family:'Rajdhani',sans-serif;
   }
   .opcao .modo{font-family:'Teko',sans-serif;font-size:1.5rem;letter-spacing:.08em;line-height:1;display:block}
   .opcao .desc{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
@@ -211,6 +216,11 @@
     border-left:3px solid var(--vermelho);
     background:rgba(212,63,47,.1);
     color:#ffb0a6;font-weight:600;font-size:.95rem;
+  }
+  .aviso.sucesso{
+    border-left-color:var(--verde);
+    background:rgba(127,184,65,.1);
+    color:#c7e6a3;
   }
   .aviso.mostrar{display:block;animation:surgir .2s ease}
 
@@ -303,7 +313,7 @@
   .campeao{
     display:none;
     text-align:center;
-    margin-top:8px;padding:22px 14px 26px;
+    margin-top:8px;margin-bottom:18px;padding:22px 14px 26px;
     background:
       repeating-linear-gradient(-45deg, rgba(242,169,0,.06) 0 16px, transparent 16px 32px),
       linear-gradient(180deg,#26231a,#181610);
@@ -328,6 +338,127 @@
   }
   .selo{font-size:2rem;margin-bottom:4px}
 
+  /* ===== PARTIDA / PLACAR ===== */
+  .chips-mapa{display:flex;flex-wrap:wrap;gap:8px}
+  .chip-mapa{
+    font-family:'Teko',sans-serif;
+    font-size:1.05rem;letter-spacing:.1em;
+    background:var(--painel-2);
+    border:1px solid var(--borda);
+    color:var(--branco);
+    cursor:pointer;
+    padding:6px 12px 3px;
+    clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
+    transition:all .15s;
+  }
+  .chip-mapa:hover{border-color:var(--cinza)}
+  .chip-mapa.fora{opacity:.3;text-decoration:line-through;text-decoration-color:var(--vermelho)}
+  .mapa-display{
+    text-align:center;
+    margin:16px 0 2px;
+    padding:20px 8px 12px;
+    background:#0f0e0a;
+    border:1px dashed var(--borda);
+  }
+  #mapa-atual{
+    font-family:'Teko',sans-serif;
+    font-size:clamp(2.2rem,9vw,3.4rem);
+    letter-spacing:.2em;line-height:1;
+    color:#5c594b;
+    transition:color .15s;
+  }
+  #mapa-atual.girando{color:var(--branco)}
+  #mapa-atual.definido{color:var(--amarelo);text-shadow:0 0 22px rgba(242,169,0,.55)}
+  .rotulo-mapa{
+    font-family:'Teko',sans-serif;color:var(--cinza);
+    letter-spacing:.3em;font-size:.85rem;text-transform:uppercase;
+  }
+
+  .pilha-equipes{display:grid;gap:14px;margin-top:14px}
+  @media(min-width:640px){.pilha-equipes{grid-template-columns:1fr 1fr}}
+  .cartao-partida{
+    background:var(--painel-2);
+    border:1px solid var(--borda);
+    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+    animation:surgir .25s ease;
+  }
+  .btn-remover{
+    background:none;border:none;color:var(--vermelho);
+    font-size:1.1rem;cursor:pointer;font-weight:700;line-height:1;
+  }
+  .btn-remover:hover{color:#ff6b5b}
+  .linha-coloc{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 12px 2px;
+    font-family:'Teko',sans-serif;letter-spacing:.12em;
+    color:var(--cinza);font-size:1rem;
+  }
+  .grade-kad{padding:8px 12px 4px}
+  .linha-jogador{
+    display:grid;grid-template-columns:1fr 52px 52px 52px;
+    gap:6px;align-items:center;margin-bottom:6px;
+  }
+  .linha-jogador .nome-j{font-weight:600;font-size:.98rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .linha-jogador input.mini{width:100%}
+  .cabecalho-kad{
+    font-family:'Teko',sans-serif;color:var(--cinza);
+    letter-spacing:.12em;font-size:.95rem;margin-bottom:2px;
+  }
+  .cabecalho-kad span:not(:first-child){text-align:center}
+  .rodape-equipe{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:8px 12px 6px;
+    border-top:1px solid var(--borda);
+    font-family:'Teko',sans-serif;letter-spacing:.1em;
+    color:var(--cinza);font-size:1.05rem;
+  }
+  .rodape-equipe b{color:var(--branco)}
+  .rodape-equipe .pts{color:var(--amarelo);font-size:1.2rem}
+  .rodape-equipe .pts b{color:var(--amarelo-claro)}
+  .legenda-pts{
+    color:#6d6a58;font-size:.82rem;font-weight:600;
+    margin-top:14px;letter-spacing:.03em;line-height:1.5;
+  }
+  .vazio{color:#5c594b;font-style:italic;font-weight:600;padding:8px 0}
+
+  /* ===== TABELAS / HISTÓRICO ===== */
+  .rolagem{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .rolagem::-webkit-scrollbar{height:8px}
+  .rolagem::-webkit-scrollbar-thumb{background:var(--borda)}
+  table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:520px}
+  table.compacta{min-width:0}
+  th{
+    font-family:'Teko',sans-serif;color:var(--cinza);
+    letter-spacing:.12em;text-align:left;
+    padding:6px 8px 3px;font-weight:500;font-size:1rem;
+    border-bottom:1px solid var(--borda);
+    text-transform:uppercase;white-space:nowrap;
+  }
+  td{padding:7px 8px;border-bottom:1px dashed rgba(58,56,44,.5);font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  td.num,th.num{text-align:center}
+  td.destaque{color:var(--amarelo)}
+  tr.lider td{color:var(--amarelo-claro)}
+  tr.lider td:first-child::after{content:' 👑';font-size:.8rem}
+
+  .cartao-hist{
+    background:var(--painel-2);
+    border:1px solid var(--borda);
+    clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
+    margin-bottom:14px;
+    animation:surgir .25s ease;
+  }
+  .cabeca-hist{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    padding:8px 12px 5px;
+    background:linear-gradient(90deg,rgba(242,169,0,.15),transparent);
+    border-bottom:1px solid var(--borda);
+  }
+  .mapa-hist{font-family:'Teko',sans-serif;font-size:1.35rem;letter-spacing:.15em;color:var(--amarelo)}
+  .data-hist{color:var(--cinza);font-size:.85rem;font-weight:600;margin-left:auto}
+  .corpo-hist{padding:6px 10px 10px}
+  .mini-jog{color:var(--cinza);font-size:.8rem;font-weight:500;white-space:normal}
+
   footer{
     text-align:center;color:#4d4a3c;
     font-family:'Teko',sans-serif;
@@ -348,8 +479,10 @@
   </header>
 
   <nav class="abas">
-    <button class="aba ativa" data-pagina="sorteio">⛨ Sorteios</button>
-    <button class="aba" data-pagina="torneio">🏆 Torneios</button>
+    <button class="aba ativa" data-pagina="sorteio">Sorteios</button>
+    <button class="aba" data-pagina="torneio">Torneios</button>
+    <button class="aba" data-pagina="partida">Partida</button>
+    <button class="aba" data-pagina="historico">Histórico</button>
   </nav>
 
   <!-- ================= ABA SORTEIOS ================= -->
@@ -418,6 +551,62 @@
     </div>
   </section>
 
+  <!-- ================= ABA PARTIDA (PLACAR) ================= -->
+  <section id="pagina-partida" class="pagina">
+
+    <div class="painel">
+      <div class="titulo-secao">Sorteio de mapa</div>
+      <div class="chips-mapa" id="chips-mapa"></div>
+      <p class="dica-chave">Toque num mapa para tirá-lo ou devolvê-lo ao sorteio.</p>
+      <div class="mapa-display">
+        <div class="rotulo-mapa">Próximo destino</div>
+        <div id="mapa-atual">???</div>
+      </div>
+      <div class="aviso" id="aviso-mapa"></div>
+      <button class="btn grande" id="btn-sortear-mapa">🎲 Sortear mapa</button>
+    </div>
+
+    <div class="painel">
+      <div class="titulo-secao">Placar da partida (K / A / D)</div>
+      <div class="ferramentas" style="margin-top:0">
+        <button class="btn fantasma" id="btn-importar-equipes">Importar equipes do último sorteio</button>
+      </div>
+      <div class="linha-input" style="margin-top:12px">
+        <input type="text" id="nome-equipe-manual" placeholder="Nome da equipe" maxlength="20">
+      </div>
+      <div class="linha-input" style="margin-top:8px">
+        <input type="text" id="jogadores-equipe-manual" placeholder="Jogadores (separados por vírgula)">
+        <button class="btn" id="btn-add-equipe">Add</button>
+      </div>
+
+      <div class="pilha-equipes" id="equipes-partida"></div>
+
+      <p class="legenda-pts">
+        SISTEMA DE PONTUAÇÃO (padrão PUBG Esports) — colocação: 1º = 10 pts &middot; 2º = 6 &middot; 3º = 5 &middot; 4º = 4 &middot; 5º = 3 &middot; 6º = 2 &middot; 7º e 8º = 1 &middot; 9º+ = 0 &middot; <b style="color:var(--amarelo)">+1 ponto por kill</b>
+      </p>
+      <div class="aviso" id="aviso-partida"></div>
+      <button class="btn grande" id="btn-salvar-partida">✔ Encerrar e salvar partida</button>
+    </div>
+  </section>
+
+  <!-- ================= ABA HISTÓRICO ================= -->
+  <section id="pagina-historico" class="pagina">
+
+    <div class="painel">
+      <div class="titulo-secao">Ranking geral de jogadores</div>
+      <div class="rolagem" id="ranking-jogadores"></div>
+    </div>
+
+    <div class="painel">
+      <div class="titulo-secao">Partidas salvas</div>
+      <p class="dica-chave" id="aviso-armazem" style="display:none"></p>
+      <div id="lista-partidas" style="margin-top:10px"></div>
+      <div class="ferramentas">
+        <button class="btn fantasma" id="btn-apagar-historico">Apagar todo o histórico</button>
+      </div>
+    </div>
+  </section>
+
   <footer>SquadLag © Sobreviva. Saqueie. Vença.</footer>
 </div>
 
@@ -430,7 +619,31 @@ function embaralhar(v){
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
   return a;
 }
-function avisar(el,msg){el.textContent=msg;el.classList.add('mostrar');setTimeout(()=>el.classList.remove('mostrar'),3500);}
+function avisar(el,msg,ok){
+  el.textContent=msg;
+  el.classList.toggle('sucesso',!!ok);
+  el.classList.add('mostrar');
+  clearTimeout(el._t);
+  el._t=setTimeout(()=>el.classList.remove('mostrar'),4000);
+}
+
+/* ============ ARMAZENAMENTO (localStorage c/ fallback) ============ */
+const armazem={
+  ok:(()=>{try{localStorage.setItem('__sql_t','1');localStorage.removeItem('__sql_t');return true;}catch(e){return false;}})(),
+  _memoria:[],
+  ler(){
+    if(this.ok){
+      try{return JSON.parse(localStorage.getItem('sql_historico')||'[]');}catch(e){return [];}
+    }
+    return this._memoria;
+  },
+  gravar(h){
+    this._memoria=h;
+    if(this.ok){
+      try{localStorage.setItem('sql_historico',JSON.stringify(h));}catch(e){}
+    }
+  }
+};
 
 /* ============ ABAS ============ */
 document.querySelectorAll('.aba').forEach(b=>{
@@ -446,6 +659,7 @@ document.querySelectorAll('.aba').forEach(b=>{
 const NOMES_EQUIPE=['ALPHA','BRAVO','CHARLIE','DELTA','ECHO','FOXTROT','GOLF','HOTEL','INDIA','JULIETT','KILO','LIMA','MIKE','NOVEMBER','OSCAR','PAPA','QUEBEC','ROMEO','SIERRA','TANGO','UNIFORM','VICTOR','WHISKEY','XRAY','YANKEE','ZULU'];
 let lobby=[];
 let tamanhoEquipe=2;
+let ultimoSorteio=[];
 
 function renderLobby(){
   $('#total-lobby').textContent=lobby.length;
@@ -488,6 +702,8 @@ $('#btn-sortear').addEventListener('click',()=>{
   for(let i=0;i<mistura.length;i+=tamanhoEquipe){
     equipes.push(mistura.slice(i,i+tamanhoEquipe));
   }
+  ultimoSorteio=equipes.map((eq,i)=>({nome:NOMES_EQUIPE[i]||'EQUIPE '+(i+1),jogadores:[...eq]}));
+
   const alvo=$('#resultado-sorteio');
   alvo.innerHTML=equipes.map((eq,i)=>{
     const vagas=[];
@@ -517,7 +733,7 @@ function renderInscritos(){
   for(let i=0;i<formato;i++){
     const valorAtual=alvo.querySelector(`#insc-${i}`)?.value??'';
     html+=`<div class="inscrito"><span class="seed">${i+1}.</span>
-      <input type="text" id="insc-${i}" placeholder="Jogador ${i+1}" maxlength="24" value="${valorAtual.replace(/"/g,'&quot;')}"></div>`;
+      <input type="text" id="insc-${i}" placeholder="Jogador ${i+1}" maxlength="24" value="${esc(valorAtual)}"></div>`;
   }
   alvo.innerHTML=html;
 }
@@ -543,10 +759,10 @@ $('#btn-limpar-inscritos').addEventListener('click',()=>{
   for(let i=0;i<formato;i++){const c=$('#insc-'+i);if(c)c.value='';}
 });
 
-function nomeRodada(nConfrontos,ehPrimeira,byes){
+function nomeRodada(nConfrontos,ehPrimeira,temByes){
   if(nConfrontos===1)return'FINAL';
   if(nConfrontos===2)return'SEMIFINAIS';
-  if(nConfrontos===4)return ehPrimeira&&byes?'1ª FASE':'QUARTAS';
+  if(nConfrontos===4)return ehPrimeira&&temByes?'1ª FASE':'QUARTAS';
   return nConfrontos+'ª FASE';
 }
 
@@ -577,18 +793,15 @@ $('#btn-gerar').addEventListener('click',()=>{
     n=Math.floor(n/2);
   }
 
-  // 1ª rodada: byes ocupam confrontos separados
   const r0=rodadas[0];
   let idx=0;
-  const comBye=byes;                       // últimos confrontos recebem bye
   for(let m=0;m<r0.length;m++){
-    if(m>=r0.length-comBye){
+    if(m>=r0.length-byes){
       r0[m].a=sorteados[idx++];r0[m].b='__BYE__';
     }else{
       r0[m].a=sorteados[idx++];r0[m].b=sorteados[idx++];
     }
   }
-  // resolve byes automaticamente
   r0.forEach((m,i)=>{if(m.b==='__BYE__')definirVencedor(0,i,m.a,true);});
 
   $('#painel-chave').style.display='block';
@@ -645,8 +858,278 @@ $('#chaveamento').addEventListener('click',e=>{
   const alvo=e.target.closest('.vaga[data-r]');
   if(!alvo)return;
   const r=+alvo.dataset.r, i=+alvo.dataset.i, lado=alvo.dataset.lado;
-  const nome=rodadas[r][i][lado];
-  definirVencedor(r,i,nome);
+  definirVencedor(r,i,rodadas[r][i][lado]);
+});
+
+/* ============ PARTIDA: MAPA + PLACAR KAD + PONTUAÇÃO ============ */
+const MAPAS=['ERANGEL','MIRAMAR','SANHOK','VIKENDI','KARAKIN','PARAMO','TAEGO','DESTON','RONDO'];
+const PTS_COLOCACAO=[10,6,5,4,3,2,1,1];   // 1º..8º (padrão PUBG Esports); 9º+ = 0
+let poolMapas=new Set(MAPAS);
+let mapaAtual=null;
+let girando=false;
+let equipesPartida=[];
+let historico=armazem.ler();
+
+function killsEquipe(e){return e.jogadores.reduce((s,j)=>s+(j.k||0),0);}
+function pontosEquipe(e){
+  const c=e.colocacao||0;
+  return (c>=1?(PTS_COLOCACAO[c-1]||0):0)+killsEquipe(e);
+}
+
+/* --- mapa --- */
+function renderChipsMapa(){
+  $('#chips-mapa').innerHTML=MAPAS.map(m=>
+    `<button class="chip-mapa${poolMapas.has(m)?'':' fora'}" data-mapa="${m}">${m}</button>`).join('');
+}
+renderChipsMapa();
+$('#chips-mapa').addEventListener('click',e=>{
+  const b=e.target.closest('.chip-mapa');
+  if(!b)return;
+  const m=b.dataset.mapa;
+  if(poolMapas.has(m))poolMapas.delete(m);else poolMapas.add(m);
+  renderChipsMapa();
+});
+$('#btn-sortear-mapa').addEventListener('click',()=>{
+  if(girando)return;
+  const pool=[...poolMapas];
+  if(!pool.length){avisar($('#aviso-mapa'),'Todos os mapas foram removidos do sorteio.');return;}
+  const escolhido=pool[Math.floor(Math.random()*pool.length)];
+  const alvo=$('#mapa-atual');
+  girando=true;
+  alvo.classList.remove('definido');
+  alvo.classList.add('girando');
+  let i=0;
+  const total=14+Math.floor(Math.random()*5);
+  (function gira(){
+    if(i<total){
+      alvo.textContent=pool[i%pool.length];
+      i++;
+      setTimeout(gira,50+i*14);
+    }else{
+      mapaAtual=escolhido;
+      alvo.textContent=escolhido;
+      alvo.classList.remove('girando');
+      alvo.classList.add('definido');
+      girando=false;
+    }
+  })();
+});
+
+/* --- equipes e placar --- */
+function renderPartida(){
+  const alvo=$('#equipes-partida');
+  if(!equipesPartida.length){
+    alvo.innerHTML='<p class="vazio">Nenhuma equipe na partida. Importe do último sorteio ou adicione manualmente acima.</p>';
+    return;
+  }
+  alvo.innerHTML=equipesPartida.map((e,ei)=>{
+    const linhas=e.jogadores.map((j,ji)=>`
+      <div class="linha-jogador">
+        <span class="nome-j">${esc(j.nome)}</span>
+        <input class="mini" type="number" inputmode="numeric" min="0" max="99" value="${j.k}" data-eq="${ei}" data-j="${ji}" data-campo="k" aria-label="Kills">
+        <input class="mini" type="number" inputmode="numeric" min="0" max="99" value="${j.a}" data-eq="${ei}" data-j="${ji}" data-campo="a" aria-label="Assistências">
+        <input class="mini" type="number" inputmode="numeric" min="0" max="99" value="${j.d}" data-eq="${ei}" data-j="${ji}" data-campo="d" aria-label="Mortes">
+      </div>`).join('');
+    return `<div class="cartao-partida">
+      <div class="cabeca-equipe">
+        <span class="nome-equipe">${esc(e.nome)}</span>
+        <button class="btn-remover" data-remover="${ei}" title="Remover equipe">✕</button>
+      </div>
+      <div class="linha-coloc">COLOCAÇÃO FINAL:
+        <input class="mini" type="number" inputmode="numeric" min="1" max="99" value="${e.colocacao||''}" data-eq="${ei}" data-campo="colocacao" placeholder="#º">
+      </div>
+      <div class="grade-kad">
+        <div class="linha-jogador cabecalho-kad"><span>JOGADOR</span><span>K</span><span>A</span><span>D</span></div>
+        ${linhas}
+      </div>
+      <div class="rodape-equipe">
+        <span>KILLS: <b id="kills-${ei}">${killsEquipe(e)}</b></span>
+        <span class="pts">PONTOS: <b id="pts-${ei}">${pontosEquipe(e)}</b></span>
+      </div>
+    </div>`;
+  }).join('');
+}
+renderPartida();
+
+$('#equipes-partida').addEventListener('input',ev=>{
+  const t=ev.target;
+  if(t.dataset.eq===undefined)return;
+  const ei=+t.dataset.eq;
+  const e=equipesPartida[ei];
+  if(!e)return;
+  if(t.dataset.campo==='colocacao'){
+    e.colocacao=Math.max(0,parseInt(t.value)||0);
+  }else{
+    e.jogadores[+t.dataset.j][t.dataset.campo]=Math.max(0,parseInt(t.value)||0);
+  }
+  $('#kills-'+ei).textContent=killsEquipe(e);
+  $('#pts-'+ei).textContent=pontosEquipe(e);
+});
+$('#equipes-partida').addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-remover]');
+  if(!b)return;
+  equipesPartida.splice(+b.dataset.remover,1);
+  renderPartida();
+});
+
+$('#btn-importar-equipes').addEventListener('click',()=>{
+  if(!ultimoSorteio.length){
+    avisar($('#aviso-partida'),'Nenhum sorteio feito ainda. Sorteie as equipes na aba Sorteios.');
+    return;
+  }
+  equipesPartida=ultimoSorteio.map(e=>({
+    nome:e.nome,
+    colocacao:0,
+    jogadores:e.jogadores.map(n=>({nome:n,k:0,a:0,d:0}))
+  }));
+  renderPartida();
+  avisar($('#aviso-partida'),`${equipesPartida.length} equipe(s) importada(s) do sorteio.`,true);
+});
+
+$('#btn-add-equipe').addEventListener('click',()=>{
+  const nomeInp=$('#nome-equipe-manual');
+  const jogInp=$('#jogadores-equipe-manual');
+  const jogadores=jogInp.value.split(',').map(s=>s.trim()).filter(Boolean);
+  if(!jogadores.length){
+    avisar($('#aviso-partida'),'Informe pelo menos 1 jogador (separe por vírgula).');
+    return;
+  }
+  const nome=nomeInp.value.trim()||NOMES_EQUIPE[equipesPartida.length]||'EQUIPE '+(equipesPartida.length+1);
+  if(equipesPartida.some(e=>e.nome.toLowerCase()===nome.toLowerCase())){
+    avisar($('#aviso-partida'),'Já existe uma equipe com esse nome na partida.');
+    return;
+  }
+  equipesPartida.push({nome,colocacao:0,jogadores:jogadores.map(n=>({nome:n,k:0,a:0,d:0}))});
+  nomeInp.value='';jogInp.value='';
+  renderPartida();
+});
+
+$('#btn-salvar-partida').addEventListener('click',()=>{
+  const av=$('#aviso-partida');
+  if(!mapaAtual){avisar(av,'Sorteie o mapa antes de salvar a partida.');return;}
+  if(equipesPartida.length<1){avisar(av,'Adicione pelo menos 1 equipe à partida.');return;}
+  if(equipesPartida.some(e=>!e.colocacao||e.colocacao<1)){
+    avisar(av,'Preencha a colocação final de todas as equipes.');return;
+  }
+  const colocs=equipesPartida.map(e=>e.colocacao);
+  if(new Set(colocs).size!==colocs.length){
+    avisar(av,'Duas equipes não podem ter a mesma colocação.');return;
+  }
+
+  const registro={
+    data:Date.now(),
+    mapa:mapaAtual,
+    equipes:equipesPartida.map(e=>({
+      nome:e.nome,
+      colocacao:e.colocacao,
+      pontos:pontosEquipe(e),
+      jogadores:e.jogadores.map(j=>({nome:j.nome,k:j.k||0,a:j.a||0,d:j.d||0}))
+    }))
+  };
+  historico.unshift(registro);
+  armazem.gravar(historico);
+  renderHistorico();
+
+  const melhor=[...registro.equipes].sort((a,b)=>a.colocacao-b.colocacao)[0];
+  avisar(av,`Partida salva! ${melhor.nome} liderou (${melhor.colocacao}º) em ${mapaAtual} — confira na aba Histórico.`,true);
+
+  // prepara a próxima partida mantendo as equipes
+  equipesPartida.forEach(e=>{
+    e.colocacao=0;
+    e.jogadores.forEach(j=>{j.k=0;j.a=0;j.d=0;});
+  });
+  mapaAtual=null;
+  const md=$('#mapa-atual');
+  md.textContent='???';
+  md.classList.remove('definido');
+  renderPartida();
+});
+
+/* ============ HISTÓRICO ============ */
+function fmtData(ts){
+  return new Date(ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'});
+}
+
+function renderHistorico(){
+  /* ranking geral de jogadores */
+  const stats={};
+  historico.forEach(p=>p.equipes.forEach(e=>e.jogadores.forEach(j=>{
+    const ch=j.nome.toLowerCase();
+    const s=stats[ch]||(stats[ch]={nome:j.nome,partidas:0,vitorias:0,k:0,a:0,d:0,pts:0});
+    s.partidas++;
+    if(e.colocacao===1)s.vitorias++;
+    s.k+=j.k||0;s.a+=j.a||0;s.d+=j.d||0;
+    s.pts+=e.pontos||0;
+  })));
+  const lista=Object.values(stats).sort((x,y)=>y.pts-x.pts||y.k-x.k);
+
+  $('#ranking-jogadores').innerHTML=lista.length
+    ?`<table>
+        <thead><tr><th>Jogador</th><th class="num">J</th><th class="num">🏆</th><th class="num">K</th><th class="num">A</th><th class="num">D</th><th class="num">KDA</th><th class="num">PTS</th></tr></thead>
+        <tbody>${lista.map((s,i)=>`
+          <tr${i===0?' class="lider"':''}>
+            <td>${esc(s.nome)}</td>
+            <td class="num">${s.partidas}</td>
+            <td class="num">${s.vitorias}</td>
+            <td class="num">${s.k}</td>
+            <td class="num">${s.a}</td>
+            <td class="num">${s.d}</td>
+            <td class="num">${((s.k+s.a)/Math.max(1,s.d)).toFixed(2)}</td>
+            <td class="num destaque">${s.pts}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>`
+    :'<p class="vazio">Salve partidas na aba Partida para gerar o ranking.</p>';
+
+  /* lista de partidas */
+  $('#lista-partidas').innerHTML=historico.length
+    ?historico.map((p,pi)=>{
+      const ordem=[...p.equipes].sort((a,b)=>a.colocacao-b.colocacao);
+      return`<div class="cartao-hist">
+        <div class="cabeca-hist">
+          <span class="mapa-hist">${esc(p.mapa)}</span>
+          <span class="data-hist">${fmtData(p.data)}</span>
+          <button class="btn-remover" data-apagar="${pi}" title="Apagar partida">✕</button>
+        </div>
+        <div class="corpo-hist rolagem">
+          <table class="compacta">
+            <thead><tr><th class="num">#</th><th>Equipe</th><th class="num">K</th><th class="num">PTS</th></tr></thead>
+            <tbody>${ordem.map(e=>`
+              <tr${e.colocacao===1?' class="lider"':''}>
+                <td class="num">${e.colocacao}º</td>
+                <td>${esc(e.nome)}<div class="mini-jog">${e.jogadores.map(j=>esc(j.nome)).join(' · ')}</div></td>
+                <td class="num">${e.jogadores.reduce((s,j)=>s+(j.k||0),0)}</td>
+                <td class="num destaque">${e.pontos}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+    }).join('')
+    :'<p class="vazio">Nenhuma partida salva ainda.</p>';
+
+  const avArm=$('#aviso-armazem');
+  if(!armazem.ok){
+    avArm.style.display='block';
+    avArm.innerHTML='⚠ O armazenamento local não está disponível neste ambiente — o histórico dura só até fechar a página. Abra o arquivo direto no navegador para salvar de verdade.';
+  }
+}
+renderHistorico();
+
+$('#lista-partidas').addEventListener('click',e=>{
+  const b=e.target.closest('[data-apagar]');
+  if(!b)return;
+  if(!confirm('Apagar esta partida do histórico?'))return;
+  historico.splice(+b.dataset.apagar,1);
+  armazem.gravar(historico);
+  renderHistorico();
+});
+$('#btn-apagar-historico').addEventListener('click',()=>{
+  if(!historico.length)return;
+  if(!confirm('Apagar TODO o histórico de partidas? Essa ação não pode ser desfeita.'))return;
+  historico=[];
+  armazem.gravar(historico);
+  renderHistorico();
 });
 </script>
 </body>
